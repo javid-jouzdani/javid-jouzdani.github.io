@@ -1,0 +1,164 @@
+# Case studies. Each [[project]] becomes projects/<slug>.html and a card on the home page.
+# Run `python build.py` after editing.
+#
+# Card text: **x** renders as <strong>x</strong>.
+# Diagram: a list of rows, top to bottom. Each row lists box labels ("\n" breaks a line,
+# a leading "*" highlights the box). Consecutive rows are joined by arrows.
+# Keep every claim public-safe: no client names, no topology, no unverified figures.
+
+[[project]]
+slug = "treasury-analysis-ai"
+title = "Agentic AI for Treasury Analysis"
+meta = "Future Secure AI · Financial services"
+tags = ["Production AI", "Agentic workflows", "Technical leadership"]
+card_metric = "**~5 FTE** of manual effort removed, measured before and after"
+summary = '''Treasury analysts did account reconciliations, break analysis and variance analysis by hand. I led the team that turned this work into an agentic workflow with human-in-the-loop checkpoints.'''
+problem = '''Financial specialists spent a lot of time on repetitive reconciliation, break analysis, variance analysis and manual data processing.'''
+built = '''An AI-enabled workflow that combines automated data processing, analysis, validation and human review. It took over large parts of the manual process. Processes designed for people were redesigned as agentic workflows, with security controls throughout and human checkpoints where judgement matters.'''
+diagram = [["Business data", "Process\nrequirements"], ["*AI-enabled workflow"], ["Validation &\nhuman review", "Business outputs"]]
+contribution = '''I led engineering delivery and personally designed and built workflow components. I worked with subject-matter experts to turn their processes into agentic steps, and I oversaw validation and technical quality.'''
+adoption = '''We released in increments and demonstrated each sprint to business users. We compared AI results against the real manual outputs, worked through every discrepancy with the analysts, and built confidence one feature at a time.'''
+outcomes = [{ value = "~5 FTE-equivalents", label = "Measured before/after reduction in manual processing effort. Ongoing AI running costs were included in the financial assessment." }]
+applies = '''The approach suits any rules-heavy, recurring analytical process where specialists reconcile data from several sources, such as finance operations, compliance checks, reporting and back-office services. Human review stays in the loop wherever outputs carry risk.'''
+tools = ["Python", "LangChain", "Agentic AI", "ETL", "Human-in-the-loop", "AI security"]
+
+[[project]]
+slug = "board-reporting-ai"
+title = "AI Co-Worker for Board Reporting"
+meta = "Future Secure AI · Financial services"
+tags = ["Production AI", "Agentic workflows", "Solution architecture"]
+card_metric = "**~4 FTE** of manual effort removed, measured before and after"
+summary = '''Monthly and quarterly board reports were assembled by hand from PDFs, spreadsheets and emails. I owned the architecture of an AI Co-Worker that ingests, reconciles and processes them into board-ready outputs.'''
+problem = '''Each board-reporting cycle meant gathering PDF database reports, Excel files and emails. The team then reconciled and analysed them against authoritative sources and prepared Word and Excel outputs for board members by hand.'''
+built = '''An AI Co-Worker that ingests and reconciles the source material, uses LLMs throughout the processing pipeline, and produces structured outputs for review. Communication rules and security controls are built into the design.'''
+diagram = [["PDF reports", "Spreadsheets", "Emails"], ["Ingestion &\nreconciliation"], ["*LLM-assisted\nprocessing"], ["Stakeholder\nvalidation", "Board-ready\nWord & Excel"]]
+contribution = '''I worked directly with business analysts, users and subject-matter experts, and negotiated the process changes we agreed on. I owned the solution architecture for ingestion and processing, how LLMs are used in the pipeline, communication rules and security. I also led engineering delivery and stakeholder validation. A separate client team built the integrations.'''
+adoption = '''We delivered in increments with demonstrations every sprint. We checked AI-prepared outputs against the reports the team had produced by hand and resolved differences with the people who knew the numbers best.'''
+outcomes = [{ value = "~4 FTE-equivalents", label = "Measured before/after reduction in manual board-reporting effort. Recurring AI running costs were included in the financial assessment." }]
+applies = '''Any recurring reporting cycle that pulls information from documents, spreadsheets and inboxes into a governed output, such as executive and board packs, regulatory returns and operational performance reporting.'''
+tools = ["Agentic AI", "LangChain", "Enterprise architecture", "Process redesign", "UAT"]
+
+[[project]]
+slug = "llm-migration"
+title = "Production LLM Migration & Cost Optimisation"
+meta = "Future Secure AI · LLM operations"
+tags = ["Production AI", "LLM evaluation", "Cost optimisation"]
+card_metric = "**~85%** lower model cost for the migrated workload"
+summary = '''Every call went to a costly top-tier model. I led a move to a more economical model, backed by a 119-case Golden Set rather than guesswork.'''
+problem = '''A production AI workload sent every LLM call to a costly top-tier model, which made inference far more expensive than it needed to be. Changing models in a production system that business users rely on is risky without evidence that behaviour will hold.'''
+built = '''A migration to a more economical model, gated by a Golden Set of 119 representative, difficult and edge-case tasks. I compared the candidate model against current behaviour and validated it before deploying to production.'''
+diagram = [["Current model\nbehaviour", "Golden Set\n(119 cases)"], ["*Candidate model\nevaluation"], ["Behaviour\nvalidation", "Production\nrollout"]]
+contribution = '''I initiated and led the migration. I assessed compatibility against the Golden Set and validated the new model's behaviour before it went to production.'''
+outcomes = [{ value = "~85%", label = "Realised reduction in model-related costs for the migrated workload, now running in production." }]
+applies = '''Any organisation running LLM workloads at scale. Matching each task to the right model, with evaluation evidence to support the choice, is one of the biggest levers on AI running costs.'''
+tools = ["LLM evaluation", "Golden Sets", "Regression testing", "Model selection"]
+
+[[project]]
+slug = "ingestion-architecture"
+title = "Reusable Ingestion, ETL & Retrieval Services"
+meta = "Future Secure AI · Architecture"
+tags = ["Solution architecture", "Data engineering", "Platform reuse"]
+card_metric = "Adopted by **6** more AI Co-Workers"
+summary = '''Large enterprise datasets were causing timeouts and out-of-memory failures. I designed reusable background ingestion, processing and retrieval services that other teams then adopted.'''
+problem = '''Large enterprise datasets and integration workflows caused timeouts and out-of-memory failures. Several AI Co-Workers each needed reliable processing, and building it separately for each one would have repeated the same problems.'''
+built = '''Reusable background ingestion, data-processing and retrieval services built within the approved enterprise platform. They move heavy work out of request paths and into dedicated processing, with suitable relational and vector stores behind them.'''
+diagram = [["Enterprise data", "Integration\nworkflows"], ["*Background\ningestion jobs"], ["Processing\n& ETL", "Retrieval\nservice"], ["Multiple AI Co-Workers"]]
+contribution = '''I designed and built the services, and chose and combined the platform services and data stores they use. I also presented large-data processing proposals to the CEO and Executive Leadership Team. I argued for dedicated data and ETL services instead of running all processing through workflow tools. A separate Platform Team owned the shared infrastructure.'''
+outcomes = [{ value = "6", label = "Additional AI Co-Workers adopted the pattern. No further timeout or out-of-memory failures were observed in the implemented workflows, and the approach influenced later platform design." }]
+applies = '''Teams building several AI applications on shared data, where one well-designed ingestion and retrieval layer prevents each team from solving the same scaling problems again.'''
+tools = ["Python", "FastAPI", "PostgreSQL", "pgvector", "Kubernetes", "ETL"]
+
+[[project]]
+slug = "ai-quality-assurance"
+title = "Layered Quality Assurance for LLM Systems"
+meta = "Future Secure AI · Quality engineering"
+tags = ["AI quality engineering", "LLM evaluation", "Secure SDLC"]
+card_metric = "Quality controls across the whole **release lifecycle**"
+summary = '''Probabilistic systems need more than unit tests. I proposed and built layered QA, from reviewed tests through Golden Set regression and LLM-as-judge scoring to final human review.'''
+problem = '''A high volume of QA defects, issues in user acceptance testing and occasional production hotfixes showed that conventional testing was not enough to validate probabilistic AI systems.'''
+built = '''A layered quality framework. It covers reviewed AI-generated unit tests and coverage documents, selected component scenarios, and integration and security tests. On top of those, a Golden Set re-runs agent reasoning whenever an LLM or prompt changes, automated LLM-as-judge scoring follows, and QA and development run end-to-end business checks before a final human review.'''
+diagram = [["Unit tests &\ncoverage review", "Integration &\nsecurity tests"], ["*Golden Set\nregression", "*LLM-as-judge\nscoring"], ["End-to-end\nbusiness checks"], ["Final human review"]]
+diagram_caption = "Illustrative quality layers. Not the original proprietary implementation."
+contribution = '''I proposed the framework and built all of it. That included wiring Golden Set regression to LLM and prompt changes through AI Skills, so the check runs as a normal part of development rather than as an occasional manual step.'''
+outcomes = [{ value = "Full lifecycle", label = "Repeatable quality controls running across development and release." }]
+applies = '''Any team shipping LLM features to production. Golden Set regression and automated judging make model and prompt changes safe to ship, and human review stays where it matters most.'''
+tools = ["LLM-as-judge", "Golden Sets", "Test automation", "Regression testing", "Secure SDLC"]
+
+[[project]]
+slug = "recommendation-engine"
+title = "Hybrid Recommendation Engine"
+meta = "Standards Australia · AI product"
+tags = ["AI product", "Recommendation systems", "Hands-on build"]
+card_metric = "**>50%** higher campaign ROI · **>80%** fewer unsubscribes"
+summary = '''Marketing emails were often irrelevant to readers. I initiated, designed and built a hybrid engine that combines embeddings, Standards cross-references and other signals, and connected it to marketing workflows.'''
+problem = '''Marketing emails were often irrelevant to the people who received them, and sales conversion was weak.'''
+built = '''A hybrid recommendation engine that combines content embeddings, cross-references between Standards and other signals. It feeds marketing campaigns through HubSpot, with an Azure Data Factory pipeline and Power BI reporting.'''
+diagram = [["Content\nembeddings", "Standards\ncross-references", "Other signals"], ["*Hybrid recommendation\nengine"], ["Personalised\ncampaigns", "Power BI\nreporting"]]
+contribution = '''I initiated the idea, designed it and personally built the core engine. I worked hands-on on the Azure Data Factory pipeline, led an analyst's Power BI reporting and connected the engine to marketing workflows.'''
+extra_heading = "Extending it to sales"
+extra = '''I later used the engine's outputs in a Power BI relationship graph for Customer Success, so agents could explore related Standards during live calls. A sample of case records showed about one attributable purchase per ten calls, compared with almost none before.'''
+outcomes = [{ value = ">50%", label = "Higher campaign ROI on comparable pre/post campaigns (Marketing's measurement)." }, { value = ">80%", label = "Fewer unsubscribes on the same comparison." }]
+applies = '''Any organisation with a large catalogue and a broad audience, such as publishers, education providers and membership bodies, where relevance decides whether communications are read or ignored.'''
+tools = ["Azure OpenAI", "Embeddings", "Azure Data Factory", "Azure SQL", "Power BI", "HubSpot"]
+
+[[project]]
+slug = "ai-governance"
+title = "AI Governance Framework"
+meta = "Standards Australia · Governance"
+tags = ["AI governance", "Risk management", "Executive engagement"]
+card_metric = "Approved by the **Executive Leadership Team**"
+summary = '''Generative AI adoption needed guardrails that protect intellectual property without blocking useful work. I wrote the framework and procedure and ran safe-use training, and the ELT approved the framework.'''
+problem = '''Interest in generative AI tools was growing quickly, and the organisation needed clear guardrails to protect its intellectual property while still letting staff benefit from AI.'''
+built = '''An AI Governance Framework and an AI/ML operational procedure, supported by safe-use training and a proposed cross-functional committee to maintain them. Alongside this, I worked with the Risk Manager on a quantitative AI risk register using Risk Priority Numbers, which produced a prioritised mitigation plan for the executive team.'''
+diagram = [["IP & security\nrisks", "Demand for\nAI tools"], ["*AI Governance\nFramework"], ["Operational\nprocedure", "Safe-use\ntraining", "Governance\ncommittee"]]
+diagram_caption = "Illustrative structure. Not the original internal documents."
+contribution = '''I raised the concerns with executives, designed the framework and the operational procedure, and delivered the training. I proposed a cross-functional committee of senior leaders to maintain the framework, and built the risk-scoring dashboard with the risk team.'''
+outcomes = [{ value = "ELT-approved", label = "The Executive Leadership Team approved the framework, and the safe-use training was rolled out." }]
+applies = '''Any organisation adopting generative AI, especially one whose value lies in proprietary content or sensitive data. The aim is to enable AI use safely, not just to block it.'''
+tools = ["AI governance", "Policy development", "FMEA / RPN", "Change management"]
+
+[[project]]
+slug = "standards-knowledge-assistant"
+title = "Standards Knowledge Assistant (RAG)"
+meta = "Standards Australia · Retrieval-augmented generation"
+tags = ["RAG", "AI evaluation", "Azure architecture"]
+card_metric = "**>90%** on a custom composite quality score"
+summary = '''A retrieval-augmented assistant for technical Standards questions, with an AHP-inspired evaluation metric. Plain accuracy was not a good enough measure.'''
+problem = '''Customer service struggled to answer technical questions about Standards, which need precise answers that cite the right document and clause.'''
+built = '''A retrieval-augmented assistant built on a reusable ingestion pipeline. The pipeline turns Standards XML into chunked, embedded, searchable content. The assistant is served through an API and evaluated against expert answers with a custom multi-criteria metric that penalises omissions and excess content and rewards correct Standard and clause references.'''
+diagram = [["Standards XML\ncontent"], ["Chunking &\nembeddings"], ["*Search index\n& RAG API"], ["Expert evaluation\n(AHP metric)", "Internal users"]]
+contribution = '''I built the ingestion and retrieval pipeline (Python, Azure Data Factory, Azure ML, Azure AI Search) and the API. I designed the end-to-end Azure architecture and got it approved by the Architecture Review Board, Security and Infrastructure. I also developed the AHP-inspired evaluation metric with industry experts and Customer Success.'''
+outcomes = [{ value = ">90%", label = "On a custom composite answer-quality score, not conventional accuracy. Used internally during my tenure." }]
+applies = '''Any organisation with large bodies of technical, regulatory or policy content, where answers have to cite the right source. Domain-specific evaluation matters as much as retrieval quality.'''
+tools = ["Azure OpenAI", "Azure AI Search", "Azure ML", "Azure Functions", "LangChain", "AHP"]
+
+[[project]]
+slug = "repair-shop-simulation"
+title = "Steel Repair-Shop Simulation"
+meta = "Consulting · Steel manufacturing"
+tags = ["Decision science", "Simulation", "Engineering economics"]
+card_metric = "**~A$380k** purchase avoided · **+76%** productivity"
+summary = '''A large steel producer asked where to put a new milling machine. I questioned whether they needed it at all, and simulation showed a cheaper fix.'''
+problem = '''A large steel producer asked where to install a proposed magnetic milling machine in its repair shop. The real question was whether the machine was needed at all.'''
+built = '''A discrete-event simulation of the repair shop comparing buy and no-buy options. Sensitivity analysis covered cranes, maintenance, rolls, steel grades and transport bottlenecks.'''
+diagram = [["Buy: new\nmilling machine", "No-buy:\nprocess changes"], ["*Discrete-event\nsimulation"], ["Sensitivity &\nbottleneck analysis"], ["Extra rolls +\nbuffer redesign"]]
+diagram_caption = "Illustrative study structure."
+contribution = '''I challenged the premise, built the simulation and sensitivity analysis, and presented the recommendation to the client's owners and managers: add extra rolls and redesign the buffer instead of buying the machine.'''
+outcomes = [{ value = "~A$380k", label = "Equipment purchase avoided." }, { value = "+76%", label = "Repair-shop productivity after the changes, while still meeting demand." }]
+applies = '''Any capital decision where the real constraint might not be the asset being requested. Modelling the system first often shows a cheaper fix.'''
+tools = ["Discrete-event simulation", "Sensitivity analysis", "Bottleneck analysis", "Engineering economics"]
+
+[[project]]
+slug = "claims-routing-nlp"
+title = "Sensitive-Case Claims Routing"
+meta = "QBE Insurance · NLP"
+tags = ["NLP", "Risk-aware ML", "Production"]
+card_metric = "Recall **~50% → ~80%**, in production"
+summary = '''Highly sensitive cases in call transcripts had to reach experienced officers. I replaced a keyword baseline with semantic NLP tuned for recall.'''
+problem = '''Insurance call transcripts needed classification and routing. That included making sure highly sensitive cases reached experienced officers, where every missed case has serious consequences.'''
+built = '''A classifier combining spaCy-based semantic NLP with targeted regular expressions. It improved on the existing keyword baseline and was deliberately tuned for recall over precision.'''
+diagram = [["Call transcripts"], ["*Semantic NLP\n(spaCy) + regex"], ["Recall-optimised\nclassification"], ["Experienced\nofficers", "Standard\nrouting"]]
+contribution = '''I built the classifier and chose to optimise for recall, accepting more false positives to miss fewer real cases. I took it through to production batch processing.'''
+outcomes = [{ value = "~50% → ~80%", label = "Recall, up from the keyword baseline. Deployed in production batch processing." }]
+applies = '''Any triage process where a missed case costs far more than a false alarm, such as safeguarding, welfare and complaints handling. The model is tuned to the real cost of each kind of error.'''
+tools = ["Python", "spaCy", "Regex", "NLP"]
